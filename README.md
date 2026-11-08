@@ -11,9 +11,9 @@
 
 ## 💡 À propos du projet
 
-L'idée de MiniBiblio est née d'un constat simple : beaucoup de petites bibliothèques (associations, écoles, bibliothèques de quartier ou entre collègues) gèrent encore leurs prêts dans un tableur.
 
-J'ai voulu créer une application légère qui permet de :
+
+J'ai voulu créer une application de gestion de livre légère qui permet de :
 
 * consulter le catalogue en un coup d'œil ;
 * savoir immédiatement si un livre est disponible ;
