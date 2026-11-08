@@ -1,0 +1,36 @@
+@font-face {
+    font-family: "Noto Sans Elbasan";              /* le nom que tu choisis */
+    src: url("fonts/NotoSansElbasan-Regular.ttf"); /* le chemin vers le fichier */
+}
+/*couleurs*/
+:root {
+    --vert: #00C781;
+    --rouge: #FF5A5F;
+}
+
+/*style des badges*/
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: "Noto_Sans_Elbasan" ,sans-serif;
+}
+
+/*Badge vert : livre disponible*/
+.disponible {
+    background-color: rgba(0, 199, 129, 0.1);
+    color: var(--vert);
+    border: 1px solid rgba(0, 199, 129, 0.3);
+}
+
+/*Badge rouge : livre emprunté*/
+.emprunte {
+    background-color: rgba(255, 90, 95, 0.1);
+    color: var(--rouge);
+    border: 1px solid rgba(255, 90, 95, 0.3);
+}
