@@ -2,10 +2,74 @@
     font-family: "Noto Sans Elbasan";              /* le nom que tu choisis */
     src: url("fonts/NotoSansElbasan-Regular.ttf"); /* le chemin vers le fichier */
 }
+
 /*couleurs*/
 :root {
     --vert: #00C781;
     --rouge: #FF5A5F;
+
+    /* palette lavande */
+    --creme: #F7F4EA;
+    --lavande-clair: #DED9E2;
+    --lavande: #C0B9DD;
+    --lavande-vif: #9D8FCF;
+    --prune: #3B3157;
+    --encre: #2E2645;
+    --brume: #6B6384;
+}
+
+/*page*/
+body {
+    background-color: var(--lavande-clair);
+    color: var(--encre);
+}
+
+h1 {
+    color: var(--prune);
+}
+
+/*champ de recherche*/
+#recherche {
+    background-color: var(--creme);
+    border: 1px solid var(--lavande);
+    color: var(--encre);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 100%;
+    padding: 10px 14px;
+    width: 320px;
+}
+
+#recherche:focus {
+    border-color: var(--lavande-vif);
+    outline: none;
+}
+
+/*catalogue*/
+#catalogue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/*cartes*/
+.carte {
+    background-color: var(--creme);
+    border: 1px solid var(--lavande);
+    padding: 18px;
+    width: 220px;
+}
+
+.carte h2 {
+    color: var(--prune);
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.carte p {
+    color: var(--brume);
+    font-size: 14px;
+    margin: 0 0 12px;
 }
 
 /*style des badges*/
@@ -18,7 +82,7 @@
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.5px;
-    font-family: "Noto_Sans_Elbasan" ,sans-serif;
+    font-family: "Noto Sans Elbasan" ,sans-serif;
 }
 
 /*Badge vert : livre disponible*/
@@ -33,4 +97,51 @@
     background-color: rgba(255, 90, 95, 0.1);
     color: var(--rouge);
     border: 1px solid rgba(255, 90, 95, 0.3);
+}
+
+/*style du bouton*/
+.button-56 {
+    align-items: center;
+    background-color: var(--prune);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: rgba(59, 49, 87, 0.2) 0 15px 30px -5px;
+    box-sizing: border-box;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    font-family: Phantomsans, sans-serif;
+    font-size: 20px;
+    justify-content: center;
+    line-height: 1em;
+    margin-top: 12px;
+    max-width: 100%;
+    min-width: 140px;
+    padding: 12px 20px;
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.button-56:active {
+    box-shadow: rgba(46, 38, 69, 0.5) 0 3px 7px inset;
+}
+
+.button-56:hover {
+    box-shadow: rgba(157, 143, 207, 0.5) 0 4px 8px;
+}
+
+/*bouton désactivé : livre déjà emprunté*/
+.button-56:disabled {
+    background-color: var(--lavande);
+    box-shadow: none;
+    color: var(--brume);
+    cursor: not-allowed;
+}
+
+/*grand écran (placé après le bloc .button-56 pour pouvoir le remplacer)*/
+@media (min-width: 768px) {
+  .button-56 {
+    padding: 12px 40px;
+  }
 }

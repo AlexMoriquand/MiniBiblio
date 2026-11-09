@@ -6,8 +6,12 @@ const livres = [
 ];;
 const catalogue = document.getElementById("catalogue");
 
-livres.forEach(livre => {
-    // créer le badge
+
+function afficherLivres(liste) {
+  catalogue.innerHTML = "";          // 1. vider le catalogue
+
+  liste.forEach(livre => {           // 2. parcourir la liste reçue (et non plus "livres")
+        // créer le badge
   let badge;
   if (livre.disponible) {
     badge = `<span class="badge disponible">Disponible</span>`;
@@ -20,9 +24,36 @@ livres.forEach(livre => {
     <div class="carte">
       <h2>${livre.titre}</h2>
       ${badge}
+      <p>${livre.auteur} (${livre.annee})</p>
+      <button class="button-56">Emprunter</button>
     </div>
   `;
 
-  // 3. ajouter la carte au catalogue
+  //ajouter la carte au catalogue
   catalogue.innerHTML += carte;
+  });
+}
+
+const recherche = document.getElementById("recherche");
+
+recherche.addEventListener("input", () => {
+  const texte = recherche.value.toLowerCase();   
+
+  const resultats = livres.filter(livre => livre.titre.toLowerCase().startsWith(texte));
+
+  afficherLivres(resultats);
 });
+
+afficherLivres(livres);              //afficher tous les livres
+
+addEventListener("click", () => {
+  livres.forEach(livre => {
+    if (livre.disponible) {
+      livre.disponible = false;
+    } else {
+      livre.disponible = true;
+    }
+  });
+  afficherLivres(livres);
+});
+
