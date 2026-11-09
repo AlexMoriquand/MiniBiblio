@@ -1,13 +1,5 @@
-@font-face {
-    font-family: "Noto Sans Elbasan";              
-    src: url("fonts/NotoSansElbasan-Regular.ttf"); 
-}
-
 /*couleurs*/
 :root {
-    --vert: #00C781;
-    --rouge: #FF5A5F;
-
     /* palette lavande */
     --creme: #F7F4EA;
     --lavande-clair: #DED9E2;
@@ -72,76 +64,84 @@ h1 {
     margin: 0 0 12px;
 }
 
-/*style des badges*/
-.badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 12px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    font-family: "Noto Sans Elbasan" ,sans-serif;
-}
-
-/*Badge vert : livre disponible*/
-.disponible {
-    background-color: rgba(0, 199, 129, 0.1);
-    color: var(--vert);
-    border: 1px solid rgba(0, 199, 129, 0.3);
-}
-
-/*Badge rouge : livre emprunté*/
-.emprunte {
-    background-color: rgba(255, 90, 95, 0.1);
-    color: var(--rouge);
-    border: 1px solid rgba(255, 90, 95, 0.3);
-}
-
-/*style du bouton*/
-.button-56 {
-    align-items: center;
-    background-color: var(--prune);
-    border: 0;
-    border-radius: 8px;
-    box-shadow: rgba(59, 49, 87, 0.2) 0 15px 30px -5px;
-    box-sizing: border-box;
-    color: #FFFFFF;
-    cursor: pointer;
-    display: flex;
-    font-family: Phantomsans, sans-serif;
-    font-size: 20px;
-    justify-content: center;
-    line-height: 1em;
+/*style des boutons (couleurs dans les variables de chaque bouton)*/
+.btn-livre {
+    display: block;
+    width: 100%;
+    height: 48px;
     margin-top: 12px;
-    max-width: 100%;
-    min-width: 140px;
-    padding: 12px 20px;
-    text-decoration: none;
-    user-select: none;
-    -webkit-user-select: none;
+    padding: 0 10px;
+    border: none;
+    border-radius: 24px;
+    font-family: "Fredoka", system-ui, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    color: var(--btn-texte);
+    background-color: var(--btn-clair);
+    box-shadow: 0 0 0 5px var(--btn-clair) inset;
 }
 
-.button-56:active {
-    box-shadow: rgba(46, 38, 69, 0.5) 0 3px 7px inset;
+.btn-livre + .btn-livre {
+    margin-top: 8px;
 }
 
-.button-56:hover {
-    box-shadow: rgba(157, 143, 207, 0.5) 0 4px 8px;
+.btn-livre:focus-visible {
+    outline: 3px solid var(--prune);
+    outline-offset: 2px;
 }
 
-/*bouton désactivé : livre déjà emprunté*/
-.button-56:disabled {
-    background-color: var(--lavande);
-    box-shadow: none;
-    color: var(--brume);
-    cursor: not-allowed;
+/*bouton vert : livre disponible*/
+.btn-emprunter {
+    --btn-clair: #92de34;
+    --btn-fonce: #69bc22;
+    --btn-texte: #025600;
 }
 
-/*grand écran (placé après le bloc .button-56 pour pouvoir le remplacer)*/
-@media (min-width: 768px) {
-  .button-56 {
-    padding: 12px 40px;
-  }
+/*bouton corail : livre emprunté*/
+.btn-reserver {
+    --btn-clair: #F9B9A7;
+    --btn-fonce: #F28C73;
+    --btn-texte: #5C1A0B;
+}
+
+/*bouton corail : livre mis de côté*/
+.btn-reserver.actif {
+    --btn-clair: #F28C73;
+    --btn-fonce: #E06D52;
+    --btn-texte: #3D0F05;
+}
+
+/*bouton lavande : pile à lire*/
+.btn-pile {
+    --btn-clair: var(--lavande);
+    --btn-fonce: var(--lavande-vif);
+    --btn-texte: var(--prune);
+}
+
+/*bouton lavande : livre dans la pile*/
+.btn-pile.actif {
+    --btn-clair: var(--lavande-vif);
+    --btn-fonce: #8576BE;
+    --btn-texte: var(--encre);
+}
+
+/*rayures au survol*/
+.btn-livre:not(:disabled):hover {
+    --rayure: color-mix(in srgb, var(--btn-fonce) 40%, transparent);
+    background-image: linear-gradient(
+        45deg,
+        var(--rayure) 25%,
+        transparent 25% 50%,
+        var(--rayure) 50% 75%,
+        transparent 75%
+    );
+    background-size: 48px 48px;
+    animation: rayures 0.4s linear infinite;
+}
+
+@keyframes rayures {
+    from { background-position: 0 0; }
+    to   { background-position: 48px 0; }
 }
