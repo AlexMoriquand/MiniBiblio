@@ -1,6 +1,6 @@
-# 📚 MiniBiblio
+# MiniBiblio
 
-> Une application web de prêt de livres, pensée pour gérer simplement le catalogue et les emprunts d'une petite bibliothèque.
+Une application web de prêt de livres pour gérer le catalogue et les emprunts d'une petite bibliothèque.
 
 ![Statut](https://img.shields.io/badge/statut-en%20développement-orange)
 ![HTML](https://img.shields.io/badge/HTML-5-e34f26)
@@ -9,73 +9,75 @@
 
 ---
 
-## 💡 À propos du projet
+## À propos du projet
 
-
-
-J'ai voulu créer une application de gestion de livre légère qui permet de :
+J'ai voulu créer une application de gestion de livres légère qui permet de :
 
 * consulter le catalogue en un coup d'œil ;
-* savoir immédiatement si un livre est disponible ;
-* emprunter et rendre un livre en un clic.
+* savoir tout de suite si un livre est disponible ;
+* mettre de côté un livre déjà emprunté ;
+* se garder une pile de livres à lire.
 
-Le projet est développé étape par étape. La première version, en cours, porte sur l'interface (front-end) ; l'API et la base de données viendront ensuite.
+Le projet avance étape par étape. La version actuelle porte sur l'interface (front-end). L'API et la base de données viendront ensuite.
 
 ---
 
-## ✨ Fonctionnalités
+## Fonctionnalités
 
 ### Réalisées
 
-* [x] Affichage du catalogue de livres sous forme de cartes, généré en JavaScript
-* [x] Badge d'état **Disponible** (vert) / **Emprunté** (rouge)
-* [x] Structure du code séparée en trois fichiers : HTML, CSS et JavaScript
+* [x] Catalogue de livres affiché sous forme de cartes (titre, auteur, année), généré en JavaScript
+* [x] Recherche par titre pendant la saisie
+* [x] Bouton vert **Emprunter maintenant** quand le livre est disponible
+* [x] Bouton corail **Me le mettre de côté** quand le livre est déjà emprunté
+* [x] Bouton lavande **Ajouter à ma pile** pour garder un livre à lire plus tard
+* [x] Animation de rayures au survol des boutons
 
 ### En cours
 
-* [ ] Affichage de l'auteur et de l'année sur chaque carte
-* [ ] Mise en forme des cartes et interface responsive (Flexbox)
-* [ ] Recherche par titre en temps réel (le champ est en place, le filtrage reste à coder)
-* [ ] Bouton « Emprunter » avec mise à jour instantanée de l'affichage
+* [ ] Action du bouton **Emprunter maintenant**
+* [ ] Interface responsive pour mobile
 
 ---
 
-## 🛠️ Stack technique
+## Stack technique
 
 | Couche    | Technologies                                         |
 |-----------|------------------------------------------------------|
 | Front-end | HTML5, CSS3 (variables CSS), JavaScript (ES6+)       |
+| Police    | Fredoka (Google Fonts)                               |
 | Outils    | Git, GitHub, VS Code, outils de développement Chrome |
 
 ---
 
-## 📂 Structure du projet
+## Structure du projet
 
 ```
-minibiblio/
+MiniBiblio/
 ├── README.md
 ├── index.html   # structure de la page
-├── style.css    # apparence (cartes, badges, couleurs)
-└── script.js    # données des livres et génération des cartes
+├── style.css    # apparence (cartes, boutons, couleurs)
+└── script.js    # données des livres, affichage et clics
 ```
 
 ---
 
-## ⚙️ Fonctionnement
+## Fonctionnement
 
-1. Les livres sont stockés dans un tableau d'objets JavaScript (`titre`, `auteur`, `annee`, `disponible`).
-2. Une boucle `forEach` parcourt ce tableau et crée une carte HTML pour chaque livre.
-3. Selon la valeur de `disponible`, la carte reçoit un badge vert ou rouge.
-4. Les cartes sont insérées dans la page, dans la zone `#catalogue`.
+1. Les livres sont stockés dans un tableau d'objets JavaScript (`titre`, `auteur`, `annee`, `disponible`, `dansPile`, `reserve`).
+2. La fonction `afficherLivres` parcourt la liste avec `forEach` et crée une carte pour chaque livre.
+3. Selon `disponible`, la carte affiche le bouton vert ou le bouton corail.
+4. La recherche filtre le tableau avec `filter` et réaffiche les cartes.
+5. Un seul écouteur de clic sur `#catalogue` gère tous les boutons grâce à `data-action`. Le clic modifie les données, puis les cartes sont réaffichées.
 
 ---
 
-## 🚀 Lancer le projet
+## Lancer le projet
 
 1. Cloner le dépôt :
    ```bash
-   git clone https://github.com/<utilisateur>/minibiblio.git
-   cd minibiblio
+   git clone https://github.com/AlexMoriquand/MiniBiblio.git
+   cd MiniBiblio
    ```
 2. Ouvrir `index.html` dans un navigateur.
 
@@ -83,16 +85,18 @@ Aucune installation n'est nécessaire.
 
 ---
 
-## 🗺️ Évolutions prévues
+## Évolutions prévues
 
 * Sauvegarde des emprunts dans le navigateur (`localStorage`)
 * API REST avec Node.js / Express : lister, consulter, ajouter, emprunter, rendre un livre
 * Base de données SQL : utilisateurs, livres, emprunts
-* Espace administrateur sécurisé pour ajouter des livres
+* Route d'ajout de livre réservée aux administrateurs
 * Historique des emprunts et rappels pour les retours en retard
 
-## 👩‍💻 Auteur
+---
+
+## Auteur
 
 **Alexandre Moriquand**
 
-Projet personnel 
+Projet personnel
