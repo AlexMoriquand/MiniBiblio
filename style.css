@@ -21,6 +21,7 @@ body {
 
 h1 {
     color: var(--prune);
+    text-align: center;
 }
 
 /*champ de recherche*/
@@ -31,10 +32,12 @@ h1 {
     font-family: "Fredoka", system-ui, sans-serif;
     font-size: 1.1rem;
     font-weight: 700;
-    margin-bottom: 24px;
     max-width: 100%;
     padding: 10px 14px;
     width: 320px;
+    display: block;
+    margin: 0 auto 24px;
+    box-sizing: border-box;
 }
 
 #recherche:focus {
@@ -46,6 +49,7 @@ h1 {
 #catalogue {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
 }
 
@@ -55,6 +59,15 @@ h1 {
     border: 1px solid var(--lavande);
     padding: 18px;
     width: 220px;
+    max-width: 100%;
+}
+
+.couverture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    margin-bottom: 12px;
 }
 
 .carte h2 {
