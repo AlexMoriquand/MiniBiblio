@@ -17,7 +17,7 @@ J'ai voulu créer une application de gestion de ivres légère qui permet de :
 * mettre de côté un livre déjà emprunté ;
 * se garder une pile de livres à lire.
 
-Le projet avance étape par étape. La version actuelle porte sur l'interface (front-end). L'API et la base de données viendront ensuite.
+Le projet avance étape par étape. La version actuelle porte sur l'interface (front-end). L'API et la base de données viendront ensuite
 
 ---
 
