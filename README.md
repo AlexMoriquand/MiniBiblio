@@ -88,7 +88,7 @@ Aucune installation n'est nécessaire.
 
 * Sauvegarde des emprunts dans le navigateur (`localStorage`)
 * API REST avec Node.js / Express : lister, consulter, ajouter, emprunter, rendre un livre
-* Base de données SQL : utilisateurs, livres, emprunts
+* Base de données SQL : utilisateurs, livres , emprunts
 * Route d'ajout de livre réservée aux administrateurs
 * Historique des emprunts et rappels pour les retours en retard
 
