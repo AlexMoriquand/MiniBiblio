@@ -1,7 +1,6 @@
 # MiniBiblio
 
 Une application web de prêt de livres pour gérer le catalogue et les emprunts d'une petite bibliothèque.
-
 ![Statut](https://img.shields.io/badge/statut-en%20développement-orange)
 ![HTML](https://img.shields.io/badge/HTML-5-e34f26)
 ![CSS](https://img.shields.io/badge/CSS-3-1572b6)
