@@ -12,6 +12,7 @@ Une application web de prêt de livres pour gérer le catalogue et les emprunts 
 
 J'ai voulu créer une application de gestion de ivres légère qui permet de :
 
+
 * consulter le catalogue en un coup d'œil ;
 * savoir tout de suite si un livre est disponible ;
 * mettre de côté un livre déjà emprunté ;
